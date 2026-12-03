@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Token Login · Verifikasi login - TeslaSmart</title>
+    <!-- Bootstrap 5 & Font Awesome 6 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================================
+           GLOBAL RESET & VARIABEL WARNA (SELARAS DENGAN TOKO-ONLINE)
+           ============================================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0;
+            margin: 0;
+            min-height: 100vh;
+            min-height: 100dvh;
+        }
+
+        /* ============================================================
+           LIGHT MODE (SELARAS DENGAN TOKO-ONLINE)
+           ============================================================ */
+        body.light-mode {
+            background-color: #f0f4f8;
+            color: #1a1a2e;
+        }
+
+        body.light-mode::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #e3f0ff 0%, #f0f7ff 50%, #f5faff 100%);
+            opacity: 0.6;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        body.light-mode .mobile-frame {
+            background: #f0f4f8;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.15);
+        }
+
+        body.light-mode .header-fixed {
+            background: linear-gradient(135deg, #ffffff, #f8f9fa);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        body.light-mode .profile-avatar {
+            background: rgba(79, 172, 254, 0.15);
+            border: 2px solid #4facfe;
+            color: #4facfe;
+        }
+
+        body.light-mode .header-title {
+            color: #1a1a2e;
+        }
+
+        body.light-mode .header-divider {
+            color: #d0d7de;
+        }
+
+        body.light-mode .icon-btn {
+            background: #e8edf2;
+            color: #1a1a2e;
+            border: 1px solid #d0d7de;
+        }
+
+        body.light-mode .icon-btn:hover {
+            background: #d5dce4;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        body.light-mode .badge-notif {
+            background: linear-gradient(135deg, #4facfe, #00c6fb);
+            color: #fff;
+            border: 1.5px solid #ffffff;
+            box-shadow: 0 0 12px rgba(79, 172, 254, 0.5);
+        }
+
+        body.light-mode .scroll-area {
+            background: #f0f4f8;
+        }
+
+        body.light-mode .bottom-nav {
+            background: #ffffff;
+            border-top: 1px solid #e8ecf0;
+            box-shadow: 0 -2px 20px rgba(0,0,0,0.06);
+        }
+
+        body.light-mode .nav-item {
+            color: #8b949e;
+        }
+
+        body.light-mode .nav-item i {
+            color: #8b949e;
+        }
+
+        body.light-mode .nav-item.active {
+            color: #4facfe;
+        }
+
+        body.light-mode .nav-item.active i {
+            color: #4facfe;
+            text-shadow: 0 0 20px rgba(79, 172, 254, 0.2);
+        }
+
+        body.light-mode .nav-item:hover {
+            color: #4facfe;
+        }
+
+        body.light-mode .nav-item:hover i {
+            color: #4facfe;
+        }
+
+        /* Light mode - Verifikasi Card */
+        body.light-mode .verifikasi-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+
+        body.light-mode .verifikasi-card:hover {
+            box-shadow: 0 20px 60px rgba(79, 172, 254, 0.12);
+        }
+
+        body.light-mode .verifikasi-user {
+            background: #f5f7fa;
+            border: 1px solid #e8ecf0;
+        }
+
+        body.light-mode .verifikasi-user img {
+            border: 2px solid #4facfe;
+            box-shadow: 0 2px 10px rgba(79, 172, 254, 0.15);
+        }
+
+        body.light-mode .verifikasi-user span {
+            color: #1a1a2e;
+        }
+
+        body.light-mode .verifikasi-user .user-badge {
+            background: linear-gradient(135deg, #4facfe, #00c6fb);
+            color: #fff;
+        }
+
+        body.light-mode .verifikasi-desc {
+            color: #5a5a7a;
+        }
+
+        body.light-mode .verifikasi-desc i {
+            color: #4facfe;
+        }
+
+        body.light-mode .verifikasi-input {
+            border: 2px solid #dce1e8;
+            background: #f5f7fa;
+            color: #1a1a2e;
+        }
+
+        body.light-mode .verifikasi-input:focus {
+            border-color: #4facfe;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(79, 172, 254, 0.1);
+        }
+
+        body.light-mode .verifikasi-input::placeholder {
+            color: #b0b8c4;
+        }
+
+        body.light-mode .verifikasi-input-group .input-icon {
+            color: #8b949e;
+        }
+
+        body.light-mode .verifikasi-btn {
+            background: linear-gradient(135deg, #4facfe, #00c6fb);
+            box-shadow: 0 4px 15px rgba(79, 172, 254, 0.3);
+        }
+
+        body.light-mode .verifikasi-btn:hover {
+            box-shadow: 0 8px 30px rgba(79, 172, 254, 0.45);
+        }
+
+        body.light-mode .verifikasi-keypad .key {
+            border: 1px solid #dce1e8;
+            background: #f5f7fa;
+            color: #1a1a2e;
+        }
+
+        body.light-mode .verifikasi-keypad .key:hover {
+            background: #e8edf2;
+        }
+
+        body.light-mode .verifikasi-keypad .key:active {
+            background: #dce1e8;
+        }
+
+        body.light-mode .verifikasi-keypad .key.key-clear {
+            background: #fff0f0;
+            color: #e31837;
+            border-color: #ffd6d6;
+        }
+
+        body.light-mode .verifikasi-keypad .key.key-clear:hover {
+            background: #ffe0e0;
+        }
+
+        body.light-mode .verifikasi-keypad .key.key-enter {
+            background: linear-gradient(135deg, #4facfe, #00c6fb);
+            color: #fff;
+            border-color: #4facfe;
+        }
+
+        body.light-mode .verifikasi-keypad .key.key-enter:hover {
+            background: linear-gradient(135deg, #3d8fd6, #00a8cc);
+        }
+
+        body.light-mode .verifikasi-footer {
+            border-top: 1px solid #e8ecf0;
+        }
+
+        body.light-mode .verifikasi-footer p {
+            color: #8b949e;
+        }
+
+        body.light-mode .verifikasi-footer a {
+            color: #4facfe;
+        }
+
+        body.light-mode .verifikasi-footer a:hover {
+            color: #3d8fd6;
+        }
+
+        body.light-mode .verifikasi-footer .separator {
+            color: #d0d7de;
+        }
+
+        body.light-mode .verifikasi-alert.error {
+            background: #fff0f0;
+            color: #e31837;
+            border: 1px solid #ffd6d6;
+        }
+
+        body.light-mode .verifikasi-alert.success {
+            background: #f0fff4;
+            color: #00a84d;
+            border: 1px solid #b8f0c8;
+        }
+
+        body.light-mode .popup-box {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.5);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+        }
+
+        body.light-mode .popup-box h4 {
+            color: #1a1a2e;
+        }
+
+        body.light-mode .popup-box p {
+            color: #5a5a7a;
+        }
+
+        body.light-mode .popup-box .btn-close-popup {
+            background: linear-gradient(135deg, #4facfe, #00c6fb);
+        }
+
+        body.light-mode .popup-box .btn-close-popup:hover {
+            background: linear-gradient(135deg, #3d8fd6, #00a8cc);
+            box-shadow: 0 4px 20px rgba(79, 172, 254, 0.4);
+        }
+
+        /* ============================================================
+           DARK MODE (SELARAS DENGAN TOKO-ONLINE)
+           ============================================================ */
+        body.dark-mode {
+            background-color: #0d1117;
+            color: #e6edf3;
+        }
+
+        body.dark-mode::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #0d1117 0%, #161b22 50%, #0d1117 100%);
+            opacity: 0.8;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        body.dark-mode .mobile-frame {
+            background: #0d1117;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+        }
+
+        body.dark-mode .header-fixed {
+            background: linear-gradient(135deg, #161b22, #0d1117);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.4);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        body.dark-mode .profile-avatar {
+            background: rgba(88, 166, 255, 0.15);
+            border: 2px solid #58a6ff;
+            color: #58a6ff;
+        }
+
+        body.dark-mode .header-title {
+            color: #e6edf3;
+        }
+
+        body.dark-mode .header-divider {
+            color: #30363d;
+        }
+
+        body.dark-mode .icon-btn {
+            background: #21262d;
+            color: #e6edf3;
+            border: 1px solid #30363d;
+        }
+
+        body.dark-mode .icon-btn:hover {
+            background: #30363d;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+        }
+
+        body.dark-mode .badge-notif {
+            background: linear-gradient(135deg, #58a6ff, #1f6feb);
+            color: #fff;
+            border: 1.5px solid #0d1117;
+            box-shadow: 0 0 12px rgba(88, 166, 255, 0.5);
+        }
+
+        body.dark-mode .scroll-area {
+            background: #0d1117;
+        }
+
+        body.dark-mode .bottom-nav {
+            background: #0d1117;
+            border-top: 1px solid #30363d;
+            box-shadow: 0 -2px 20px rgba(0,0,0,0.4);
+        }
+
+        body.dark-mode .nav-item {
+            color: #6e7681;
+        }
+
+        body.dark-mode .nav-item i {
+            color: #6e7681;
+        }
+
+        body.dark-mode .nav-item.active {
+            color: #58a6ff;
+        }
+
+        body.dark-mode .nav-item.active i {
+            color: #58a6ff;
+            text-shadow: 0 0 20px rgba(88, 166, 255, 0.2);
+        }
+
+        body.dark-mode .nav-item:hover {
+            color: #58a6ff;
+        }
+
+        body.dark-mode .nav-item:hover i {
+            color: #58a6ff;
+        }
+
+        /* Dark mode - Verifikasi Card */
+        body.dark-mode .verifikasi-card {
+            background: rgba(22, 27, 34, 0.92);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+
+        body.dark-mode .verifikasi-card:hover {
+            box-shadow: 0 20px 60px rgba(88, 166, 255, 0.15);
+        }
+
+        body.dark-mode .verifikasi-user {
+            background: #161b22;
+            border: 1px solid #30363d;
+        }
+
+        body.dark-mode .verifikasi-user img {
+            border: 2px solid #58a6ff;
+            box-shadow: 0 2px 10px rgba(88, 166, 255, 0.15);
+        }
+
+        body.dark-mode .verifikasi-user span {
+            color: #e6edf3;
+        }
+
+        body.dark-mode .verifikasi-user .user-badge {
+            background: linear-gradient(135deg, #58a6ff, #1f6feb);
+            color: #fff;
+        }
+
+        body.dark-mode .verifikasi-desc {
+            color: #8b949e;
+        }
+
+        body.dark-mode .verifikasi-desc i {
+            color: #58a6ff;
+        }
+
+        body.dark-mode .verifikasi-input {
+            border: 2px solid #30363d;
+            background: #161b22;
+            color: #e6edf3;
+        }
+
+        body.dark-mode .verifikasi-input:focus {
+            border-color: #58a6ff;
+            background: #1c2128;
+            box-shadow: 0 0 0 4px rgba(88, 166, 255, 0.1);
+        }
+
+        body.dark-mode .verifikasi-input::placeholder {
+            color: #6e7681;
+        }
+
+        body.dark-mode .verifikasi-input-group .input-icon {
+            color: #6e7681;
+        }
+
+        body.dark-mode .verifikasi-btn {
+            background: linear-gradient(135deg, #58a6ff, #1f6feb);
+            box-shadow: 0 4px 15px rgba(88, 166, 255, 0.3);
+        }
+
+        body.dark-mode .verifikasi-btn:hover {
+            box-shadow: 0 8px 30px rgba(88, 166, 255, 0.45);
+        }
+
+        body.dark-mode .verifikasi-keypad .key {
+            border: 1px solid #30363d;
+            background: #161b22;
+            color: #e6edf3;
+        }
+
+        body.dark-mode .verifikasi-keypad .key:hover {
+            background: #21262d;
+        }
+
+        body.dark-mode .verifikasi-keypad .key:active {
+            background: #30363d;
+        }
+
+        body.dark-mode .verifikasi-keypad .key.key-clear {
+            background: #2d1418;
+            color: #f85149;
+            border-color: #5a1d22;
+        }
+
+        body.dark-mode .verifikasi-keypad .key.key-clear:hover {
+            background: #3d1a1f;
+        }
+
+        body.dark-mode .verifikasi-keypad .key.key-enter {
+            background: linear-gradient(135deg, #58a6ff, #1f6feb);
+            color: #fff;
+            border-color: #58a6ff;
+        }
+
+        body.dark-mode .verifikasi-keypad .key.key-enter:hover {
+            background: linear-gradient(135deg, #4790e0, #1a5fc4);
+        }
+
+        body.dark-mode .verifikasi-footer {
+            border-top: 1px solid #30363d;
+        }
+
+        body.dark-mode .verifikasi-footer p {
+            color: #6e7681;
+        }
+
+        body.dark-mode .verifikasi-footer a {
+            color: #58a6ff;
+        }
+
+        body.dark-mode .verifikasi-footer a:hover {
+            color: #4790e0;
+        }
+
+        body.dark-mode .verifikasi-footer .separator {
+            color: #30363d;
+        }
+
+        body.dark-mode .verifikasi-alert.error {
+            background: #2d1418;
+            color: #f85149;
+            border: 1px solid #5a1d22;
+        }
+
+        body.dark-mode .verifikasi-alert.success {
+            background: #0d2818;
+            color: #3fb950;
+            border: 1px solid #1a4d2e;
+        }
+
+        body.dark-mode .popup-box {
+            background: rgba(22, 27, 34, 0.98);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.06);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+        }
+
+        body.dark-mode .popup-box h4 {
+            color: #e6edf3;
+        }
+
+        body.dark-mode .popup-box p {
+            color: #8b949e;
+        }
+
+        body.dark-mode .popup-box .btn-close-popup {
+            background: linear-gradient(135deg, #58a6ff, #1f6feb);
+        }
+
+        body.dark-mode .popup-box .btn-close-popup:hover {
+            background: linear-gradient(135deg, #4790e0, #1a5fc4);
+            box-shadow: 0 4px 20px rgba(88, 166, 255, 0.4);
+        }
+
+        /* ============================================================
+           MOBILE FRAME
+           ============================================================ */
+        .mobile-frame {
+            width: 100%;
+            max-width: 430px;
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+            position: relative;
+            padding: 0px;
+            display: flex;
+            flex-direction: column;
+            border-radius: 0;
+        }
+
+        /* ============================================================
+           SHIMMER OVERLAY
+           ============================================================ */
+        .shimmer-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .shimmer-overlay.active {
+            opacity: 1;
+        }
+
+        .shimmer-overlay .shimmer-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.15) 25%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0.15) 75%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .shimmer-overlay.active .shimmer-layer {
+            opacity: 1;
+        }
+
+        @keyframes shimmerLeftToRight { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+        @keyframes shimmerSlideUp { 0% { transform: translateY(100%); } 100% { transform: translateY(-100%); } }
+        @keyframes shimmerSlideDown { 0% { transform: translateY(-100%); } 100% { transform: translateY(100%); } }
+        @keyframes shimmerZoomIn { 0% { transform: scale(0.3); opacity: 0; } 50% { opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
+        @keyframes shimmerZoomOut { 0% { transform: scale(1.5); opacity: 0; } 50% { opacity: 1; } 100% { transform: scale(0.3); opacity: 0; } }
+        @keyframes shimmerSwipeTLBR { 0% { transform: translate(-100%, -100%) scale(0.5); opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(100%, 100%) scale(1.5); opacity: 0; } }
+        @keyframes shimmerSwipeTRBL { 0% { transform: translate(100%, -100%) scale(0.5); opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(-100%, 100%) scale(1.5); opacity: 0; } }
+
+        .shimmer-overlay .shimmer-layer.anim-left-right { animation: shimmerLeftToRight 1.2s ease-in-out forwards; }
+        .shimmer-overlay .shimmer-layer.anim-slide-up { animation: shimmerSlideUp 1.2s ease-in-out forwards; }
+        .shimmer-overlay .shimmer-layer.anim-slide-down { animation: shimmerSlideDown 1.2s ease-in-out forwards; }
+        .shimmer-overlay .shimmer-layer.anim-zoom-in { animation: shimmerZoomIn 1.2s ease-in-out forwards; }
+        .shimmer-overlay .shimmer-layer.anim-zoom-out { animation: shimmerZoomOut 1.2s ease-in-out forwards; }
+        .shimmer-overlay .shimmer-layer.anim-swipe-tlbr { animation: shimmerSwipeTLBR 1.2s ease-in-out forwards; }
+        .shimmer-overlay .shimmer-layer.anim-swipe-trbl { animation: shimmerSwipeTRBL 1.2s ease-in-out forwards; }
+
+        /* ============================================================
+           HEADER (SELARAS DENGAN TOKO-ONLINE)
+           ============================================================ */
+        .header-fixed {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            padding: 12px 16px;
+            border-radius: 0;
+            margin: 0;
+            flex-shrink: 0;
+            width: 100%;
+            height: 58px;
+            display: flex;
+            align-items: center;
+        }
+
+        .header-glass {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .profile-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            object-fit: cover;
+            overflow: hidden;
+            flex-shrink: 0;
+            transition: 0.3s;
+        }
+
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-avatar:hover {
+            transform: scale(1.05);
+        }
+
+        .header-title {
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 0.3px;
+            flex: 1;
+            padding-left: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .header-divider {
+            font-weight: 300;
+            font-size: 16px;
+            margin: 0 2px;
+        }
+
+        .icon-btn {
+            border-radius: 50%;
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            font-size: 15px;
+            flex-shrink: 0;
+            position: relative;
+            cursor: pointer;
+            transition: 0.3s;
+            overflow: visible;
+        }
+
+        .icon-btn img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .icon-btn:hover {
+            transform: scale(1.08);
+        }
+
+        .badge-notif {
+            position: absolute;
+            top: -6px;
+            right: -8px;
+            border-radius: 50%;
+            font-size: 8px;
+            font-weight: 700;
+            padding: 2px 6px;
+            min-width: 18px;
+            text-align: center;
+            z-index: 5;
+            line-height: 1.4;
+        }
+
+        .flag-indo {
+            font-size: 20px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+            cursor: default;
+            transition: 0.3s;
+            flex-shrink: 0;
+        }
+
+        .flag-indo:hover {
+            transform: scale(1.1);
+        }
+
+        /* ============================================================
+           THEME TOGGLE
+           ============================================================ */
+        .theme-toggle {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+            border: none;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .theme-toggle .toggle-track {
+            position: relative;
+            width: 40px;
+            height: 22px;
+            background: #d0d7de;
+            border-radius: 30px;
+            transition: background 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        body.dark-mode .theme-toggle .toggle-track {
+            background: #30363d;
+        }
+
+        .theme-toggle .toggle-thumb {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 18px;
+            height: 18px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        body.dark-mode .theme-toggle .toggle-thumb {
+            transform: translateX(18px);
+            background: #58a6ff;
+        }
+
+        .theme-toggle .toggle-icon {
+            font-size: 14px;
+            line-height: 1;
+        }
+
+        .theme-toggle .toggle-label {
+            font-size: 11px;
+            font-weight: 500;
+            min-width: 32px;
+        }
+
+        /* ============================================================
+           SCROLL AREA
+           ============================================================ */
+        .scroll-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 8px 12px 70px 12px;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            position: relative;
+            z-index: 1;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .scroll-area::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* ============================================================
+           BOTTOM NAV (SELARAS DENGAN TOKO-ONLINE)
+           ============================================================ */
+        .bottom-nav {
+            border-radius: 0;
+            padding: 6px 8px 10px 8px;
+            display: flex;
+            justify-content: space-around;
+            margin: 0;
+            position: sticky;
+            bottom: 0;
+            z-index: 10;
+            flex-shrink: 0;
+            width: 100%;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 9px;
+            font-weight: 500;
+            gap: 1px;
+            background: transparent;
+            border: none;
+            padding: 4px 6px;
+            transition: 0.3s cubic-bezier(0.175,0.885,0.32,1.275);
+            cursor: pointer;
+            position: relative;
+            text-decoration: none;
+            border-radius: 8px;
+            flex: 1;
+        }
+
+        .nav-item i {
+            font-size: 20px;
+            transition: 0.3s;
+        }
+
+        .nav-item:hover {
+            transform: translateY(-2px);
+            text-decoration: none;
+        }
+
+        .nav-item:hover i {
+            transform: scale(1.1);
+        }
+
+        /* ============================================================
+           POPUP OVERLAY
+           ============================================================ */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            padding: 16px;
+        }
+
+        .popup-overlay.show {
+            display: flex;
+        }
+
+        .popup-box {
+            border-radius: 24px;
+            padding: 28px 24px;
+            max-width: 320px;
+            width: 100%;
+            animation: popIn 0.3s ease-out;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .popup-box h4 {
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .popup-box p {
+            font-size: 13px;
+            margin-bottom: 14px;
+        }
+
+        .popup-box .btn-close-popup {
+            color: #fff;
+            border: none;
+            border-radius: 40px;
+            padding: 8px 20px;
+            font-weight: 600;
+            width: 100%;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .popup-box .btn-close-popup:hover {
+            transform: scale(1.02);
+        }
+
+        /* ============================================================
+           VERIFIKASI CONTAINER & CARD (SELARAS DENGAN TOKO-ONLINE)
+           ============================================================ */
+        .verifikasi-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 10px;
+            min-height: 60vh;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .verifikasi-card {
+            border-radius: 24px;
+            padding: 30px 24px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .verifikasi-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .verifikasi-logo {
+            width: 140px;
+            height: auto;
+            margin-bottom: 16px;
+            filter: drop-shadow(0 4px 12px rgba(0,0,0,0.06));
+            transition: all 0.3s ease;
+        }
+
+        .verifikasi-logo:hover {
+            transform: scale(1.05);
+        }
+
+        .verifikasi-user {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 12px 0 8px;
+            border-radius: 50px;
+            display: inline-flex;
+            padding: 8px 20px 8px 8px;
+        }
+
+        .verifikasi-user img {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .verifikasi-user span {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        .verifikasi-user .user-badge {
+            font-size: 8px;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .verifikasi-desc {
+            font-size: 13px;
+            margin: 12px 0 20px;
+            line-height: 1.6;
+            padding: 0 10px;
+        }
+
+        .verifikasi-desc i {
+            margin-right: 4px;
+        }
+
+        .verifikasi-input-group {
+            position: relative;
+            width: 100%;
+            margin-bottom: 18px;
+        }
+
+        .verifikasi-input-group .input-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 16px;
+        }
+
+        .verifikasi-input {
+            width: 100%;
+            padding: 14px 14px 14px 46px;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .verifikasi-input::placeholder {
+            letter-spacing: 0.5px;
+            font-weight: 400;
+        }
+
+        .verifikasi-btn {
+            width: 100%;
+            padding: 14px;
+            color: #fff;
+            border: none;
+            border-radius: 14px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .verifikasi-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.15), transparent);
+            transform: rotate(45deg) translateX(-100%);
+            transition: 0.6s;
+        }
+
+        .verifikasi-btn:hover::after {
+            transform: rotate(45deg) translateX(100%);
+        }
+
+        .verifikasi-btn:hover {
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        .verifikasi-btn:active {
+            transform: scale(0.96);
+        }
+
+        .verifikasi-btn i {
+            margin-right: 8px;
+        }
+
+        .verifikasi-footer {
+            margin-top: 24px;
+            padding: 16px 0 0;
+        }
+
+        .verifikasi-footer p {
+            font-size: 11px;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .verifikasi-footer a {
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .verifikasi-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .verifikasi-footer .separator {
+            margin: 0 4px;
+        }
+
+        /* Alert */
+        .verifikasi-alert {
+            display: none;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 16px;
+            animation: shake 0.5s ease;
+        }
+
+        .verifikasi-alert.error,
+        .verifikasi-alert.success {
+            display: block;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-10px); }
+            40% { transform: translateX(10px); }
+            60% { transform: translateX(-6px); }
+            80% { transform: translateX(6px); }
+        }
+
+        /* Keypad virtual */
+        .verifikasi-keypad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 14px;
+            max-width: 280px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .verifikasi-keypad .key {
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            user-select: none;
+        }
+
+        .verifikasi-keypad .key:hover {
+            transform: scale(1.04);
+        }
+
+        .verifikasi-keypad .key:active {
+            transform: scale(0.92);
+        }
+
+        /* ============================================================
+           RESPONSIVE
+           ============================================================ */
+        @media (min-width: 431px) {
+            body {
+                padding: 20px;
+            }
+            .mobile-frame {
+                height: 95vh;
+                height: 95dvh;
+                max-height: 850px;
+                border-radius: 28px;
+            }
+            .header-fixed {
+                border-radius: 28px 28px 0 0;
+                padding: 12px 16px;
+            }
+            .bottom-nav {
+                border-radius: 0 0 28px 28px;
+                padding: 8px 12px 12px 12px;
+            }
+        }
+
+        @media (max-width: 430px) {
+            .mobile-frame {
+                border-radius: 0;
+                box-shadow: none;
+                max-width: 100%;
+            }
+            .header-fixed {
+                border-radius: 0;
+                padding: 10px 12px;
+            }
+            .bottom-nav {
+                border-radius: 0;
+                padding: 4px 6px 8px 6px;
+            }
+            .scroll-area {
+                padding: 6px 10px 60px 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .verifikasi-card {
+                padding: 20px 16px;
+                border-radius: 18px;
+            }
+            .verifikasi-logo {
+                width: 110px;
+            }
+            .verifikasi-user span {
+                font-size: 14px;
+            }
+            .verifikasi-user img {
+                width: 38px;
+                height: 38px;
+            }
+            .verifikasi-input {
+                font-size: 14px;
+                padding: 12px 12px 12px 40px;
+            }
+            .verifikasi-btn {
+                font-size: 16px;
+                padding: 12px;
+            }
+            .verifikasi-keypad .key {
+                padding: 10px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body class="light-mode">
+
+    <!-- POPUP -->
+    <div class="popup-overlay" id="popupNotif">
+        <div class="popup-box text-center">
+            <div style="font-size:40px; margin-bottom:10px;">🔔</div>
+            <h4>Notifikasi</h4>
+            <p id="popupMessage">Total Viewer aktif: <strong id="viewerCount">1.284</strong> orang sedang menggunakan aplikasi ini.</p>
+            <button class="btn-close-popup" onclick="closePopup()">Tutup</button>
+        </div>
+    </div>
+
+    <div class="mobile-frame">
+        <!-- Shimmer Overlay -->
+        <div class="shimmer-overlay" id="shimmerOverlay">
+            <div class="shimmer-layer" id="shimmerLayer"></div>
+        </div>
+
+        <!-- HEADER -->
+        <div class="header-fixed">
+            <div class="header-glass">
+                <div class="profile-avatar">
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEibdqhujckO5jCmuAC4BwXDgIQpEBXpueXbzuNnJ1GONM8J_QABzboctUTxjFjC6NuFCGRdDg0vjiZ-iw6IoZ8sZAcvC9lyqgb5_z5-vNfK3lBWO7YnQlIuvYNOFtXjFHVFKR1axBNMClYxnXdwB8Gxk_aRB4TuR9_lRf_0QIgRjs4ofppEyndDUClrRkE/s1280/1000839011.jpg" alt="avatar" id="profileImg">
+                </div>
+                <span class="header-title" id="headerTitle">Admin</span>
+                <span class="header-divider">|</span>
+
+                <!-- Theme Toggle -->
+                <button class="theme-toggle" onclick="toggleTheme()">
+                    <span class="toggle-track">
+                        <span class="toggle-thumb"></span>
+                    </span>
+                    <span class="toggle-icon" id="themeIcon">☀️</span>
+                    <span class="toggle-label" id="themeText">Light</span>
+                </button>
+
+                <div class="icon-btn" onclick="openNotif()">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge-notif" id="notifCount">1.2k</span>
+                </div>
+                <span class="header-divider">|</span>
+                <div class="icon-btn">
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjteJBIU1AktfcLKCMUuYJNaPbYKg29VWx47E54o6hdllgYK-8_V9gFaiVbKEwgNISIINOefzy8vCS0HpobEI0rWirPdDxJMXEreluvXJ72AuEeZhgDbWQLUEL3n626LQr6q0fj_lwPEUxSh7Cl7gF2hvwbQ0agy8yjvvcxM2hyphenhyphenvY7YAe86-VL-3xNYJxY/s1280/1000577072.png" alt="user" id="userIconImg">
+                </div>
+                <span class="header-divider">|</span>
+                <div class="flag-indo">🇮🇩</div>
+            </div>
+        </div>
+
+        <div class="scroll-area">
+
+            <!-- ===== KONTEN VERIFIKASI PANITIA ===== -->
+            <div class="verifikasi-container">
+                <div class="verifikasi-card">
+                    <!-- Logo -->
+                    <img class="verifikasi-logo" 
+                         src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgtNhUQa-eNuTh6dyjDp2I_qcH66U2nfpCDzhT7CsA3bwTE8HDhUN-6gPV0r9BkzwVheqJrQua-U-X9KBHVEeclz0pkK1nXbjO1_2WWGoDwa16oGy28XzrvqMsegNDm__7AvbG2-wsECVzlejo1yG6lfOZAc3kdID_zC58K-LELfDipWTOZDVfXEPG3EVI/s3264/20191006_191022.png" 
+                         alt="Logo TeslaSmart">
+
+                    <!-- User Info -->
+                    <div class="verifikasi-user">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgakc4tQrl5F76vOe7_IuyynZL2qyLSFY4wF4yiUCk4s-pUxezord8GI6UK_JDqQqtsCsv9f57yufkgcbnYlBovi5J2RvbBxB6TznQjPK_K3lHTUkm0Z-8rDXIO6wsV1uahlYfbng301ffDPaf4drTnVUKtaCh0HV0W55zx9d0MycC-xVyzJov_mzGak5xl/s70/1000055848.png" 
+                             alt="Foto Pengguna">
+                        <span>TeslaSmart</span>
+                        <span class="user-badge">Admin</span>
+                    </div>
+
+                    <!-- Deskripsi -->
+                    <p class="verifikasi-desc">
+                        <i class="fas fa-shield-alt"></i> Masukkan Kode Akses yang diberikan oleh Admin
+                    </p>
+
+                    <!-- Alert -->
+                    <div class="verifikasi-alert" id="alertMessage">
+                        <i class="fas fa-exclamation-circle"></i> <span id="alertText">Kode salah! Silakan coba lagi.</span>
+                    </div>
+
+                    <!-- Input -->
+                    <div class="verifikasi-input-group">
+                        <i class="fas fa-key input-icon"></i>
+                        <input class="verifikasi-input" 
+                               id="kodeInput" 
+                               type="text" 
+                               placeholder="• • • • • •" 
+                               maxlength="6"
+                               autocomplete="off"
+                               inputmode="numeric">
+                    </div>
+
+                    <!-- Tombol MASUK -->
+                    <button class="verifikasi-btn" onclick="periksaKode()">
+                        <i class="fas fa-sign-in-alt"></i> MASUK
+                    </button>
+
+                    <!-- Keypad Virtual -->
+                    <div class="verifikasi-keypad">
+                        <div class="key" onclick="tambahAngka('1')">1</div>
+                        <div class="key" onclick="tambahAngka('2')">2</div>
+                        <div class="key" onclick="tambahAngka('3')">3</div>
+                        <div class="key" onclick="tambahAngka('4')">4</div>
+                        <div class="key" onclick="tambahAngka('5')">5</div>
+                        <div class="key" onclick="tambahAngka('6')">6</div>
+                        <div class="key" onclick="tambahAngka('7')">7</div>
+                        <div class="key" onclick="tambahAngka('8')">8</div>
+                        <div class="key" onclick="tambahAngka('9')">9</div>
+                        <div class="key key-clear" onclick="hapusAngka()">
+                            <i class="fas fa-backspace"></i>
+                        </div>
+                        <div class="key" onclick="tambahAngka('0')">0</div>
+                        <div class="key key-enter" onclick="periksaKode()">
+                            <i class="fas fa-check"></i>
+                        </div>
+                    </div>
+
+                    <!-- Footer -->
+                    <div class="verifikasi-footer">
+                        <p>
+                            Anda Akan Menuju Halaman Khusus Dashboard Admin, Anda menyetujui 
+                            <a href="#" target="_blank">Syarat dan Ketentuan</a>
+                            <span class="separator">•</span>
+                            <a href="#" target="_blank">Kebijakan Privasi</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="height:10px;"></div>
+        </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // ============================================================
+        // THEME MANAGEMENT (SELARAS DENGAN TOKO-ONLINE & DASHBOARD)
+        // ============================================================
+        function toggleTheme() {
+            const body = document.body;
+            const themeIcon = document.getElementById('themeIcon');
+            const themeText = document.getElementById('themeText');
+            
+            if (body.classList.contains('light-mode')) {
+                body.classList.remove('light-mode');
+                body.classList.add('dark-mode');
+                themeIcon.textContent = '🌙';
+                themeText.textContent = 'Dark';
+                localStorage.setItem('panitia_theme', 'dark');
+            } else {
+                body.classList.remove('dark-mode');
+                body.classList.add('light-mode');
+                themeIcon.textContent = '☀️';
+                themeText.textContent = 'Light';
+                localStorage.setItem('panitia_theme', 'light');
+            }
+        }
+
+        // Load tema tersimpan
+        (function loadTheme() {
+            const saved = localStorage.getItem('panitia_theme');
+            if (saved === 'dark') {
+                document.body.classList.remove('light-mode');
+                document.body.classList.add('dark-mode');
+                document.getElementById('themeIcon').textContent = '🌙';
+                document.getElementById('themeText').textContent = 'Dark';
+            }
+        })();
+
+        // ============================================================
+        // SHIMMER EFFECT
+        // ============================================================
+        const shimmerTypes = [
+            'anim-left-right', 'anim-slide-up', 'anim-slide-down',
+            'anim-zoom-in', 'anim-zoom-out', 'anim-swipe-tlbr', 'anim-swipe-trbl'
+        ];
+
+        function triggerShimmer() {
+            const overlay = document.getElementById('shimmerOverlay');
+            const layer = document.getElementById('shimmerLayer');
+            const randomIndex = Math.floor(Math.random() * shimmerTypes.length);
+            const selectedAnim = shimmerTypes[randomIndex];
+            layer.className = 'shimmer-layer';
+            overlay.classList.remove('active');
+            void overlay.offsetHeight;
+            layer.classList.add(selectedAnim);
+            overlay.classList.add('active');
+            setTimeout(() => { overlay.classList.remove('active'); }, 1500);
+        }
+
+        setInterval(triggerShimmer, 5000);
+        document.addEventListener('DOMContentLoaded', function() { setTimeout(triggerShimmer, 300); });
+
+        // ============================================================
+        // NOTIFIKASI REAL-TIME
+        // ============================================================
+        let viewerCount = 1284;
+
+        function updateViewer() {
+            viewerCount += Math.floor(Math.random() * 10) - 3;
+            if (viewerCount < 1000) viewerCount = 1000 + Math.floor(Math.random() * 500);
+            const display = viewerCount > 999 ? (viewerCount / 1000).toFixed(1) + 'k' : viewerCount;
+            document.getElementById('notifCount').textContent = display;
+            document.getElementById('viewerCount').textContent = viewerCount.toLocaleString();
+        }
+
+        setInterval(updateViewer, 3000);
+
+        function openNotif() {
+            const currentViewer = document.getElementById('viewerCount').textContent;
+            document.getElementById('popupMessage').innerHTML =
+                'Total Viewer aktif: <strong>' + currentViewer + '</strong> orang sedang menggunakan aplikasi ini.';
+            document.getElementById('popupNotif').classList.add('show');
+        }
+
+        function closePopup() {
+            document.getElementById('popupNotif').classList.remove('show');
+        }
+
+        // ============================================================
+        // NAV & TAB INTERAKSI
+        // ============================================================
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // ============================================================
+        // FUNGSI VERIFIKASI
+        // ============================================================
+        const KODE_BENAR = '014212';
+
+        function periksaKode() {
+            const input = document.getElementById('kodeInput');
+            const kode = input.value.trim();
+            const alertEl = document.getElementById('alertMessage');
+            const alertText = document.getElementById('alertText');
+
+            if (kode === '') {
+                alertEl.className = 'verifikasi-alert error';
+                alertText.textContent = 'Silakan masukkan kode akses terlebih dahulu!';
+                input.focus();
+                return;
+            }
+
+            if (kode === KODE_BENAR) {
+                alertEl.className = 'verifikasi-alert success';
+                alertText.textContent = '✅ Kode benar! Mengalihkan ke halaman Panitia...';
+                input.disabled = true;
+                setTimeout(() => {
+                    window.open('dashboard.html', '_blank');
+                }, 1000);
+            } else {
+                alertEl.className = 'verifikasi-alert error';
+                alertText.textContent = '❌ Kode salah! Silakan coba lagi.';
+                input.value = '';
+                input.focus();
+                setTimeout(() => {
+                    alertEl.className = 'verifikasi-alert';
+                }, 3000);
+            }
+        }
+
+        // ============================================================
+        // KEYPAD VIRTUAL
+        // ============================================================
+        function tambahAngka(angka) {
+            const input = document.getElementById('kodeInput');
+            if (input.value.length < 6) {
+                input.value += angka;
+                document.getElementById('alertMessage').className = 'verifikasi-alert';
+            }
+        }
+
+        function hapusAngka() {
+            const input = document.getElementById('kodeInput');
+            input.value = input.value.slice(0, -1);
+            document.getElementById('alertMessage').className = 'verifikasi-alert';
+        }
+
+        // ============================================================
+        // ENTER KEY
+        // ============================================================
+        document.getElementById('kodeInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                periksaKode();
+            }
+        });
+
+        // ============================================================
+        // AUTO FOCUS
+        // ============================================================
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                document.getElementById('kodeInput').focus();
+            }, 500);
+        });
+    </script>
+</body>
+</html>
