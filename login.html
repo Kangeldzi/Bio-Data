@@ -1291,7 +1291,7 @@
                 <div class="verifikasi-card">
                     <!-- Logo -->
                     <img class="verifikasi-logo" 
-                         src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgtNhUQa-eNuTh6dyjDp2I_qcH66U2nfpCDzhT7CsA3bwTE8HDhUN-6gPV0r9BkzwVheqJrQua-U-X9KBHVEeclz0pkK1nXbjO1_2WWGoDwa16oGy28XzrvqMsegNDm__7AvbG2-wsECVzlejo1yG6lfOZAc3kdID_zC58K-LELfDipWTOZDVfXEPG3EVI/s3264/20191006_191022.png" 
+                         src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgEjVtYHUJOHSz06VesJ30vWDkLb-GtESnqdaPLPF9UJH3Rhdg-3AqBxAM6NEPGYkIwoV7vcOkW5BUeFh2j3Z6KvgbPG1FBKF0ouTp2Ui2cBA5Rw3s-A_O2_mz-O8pltMuTEaIoyr2-7xV23N8Eg8hBTpzkdDAmk-MBPSxV9JrL4WFxFlhIClmcAuToQlE/s3000/1000104355.png" 
                          alt="Logo TeslaSmart">
 
                     <!-- User Info -->
@@ -1481,10 +1481,10 @@
 
             if (kode === KODE_BENAR) {
                 alertEl.className = 'verifikasi-alert success';
-                alertText.textContent = '✅ Kode benar! Mengalihkan ke halaman Panitia...';
+                alertText.textContent = '✅ Kode benar! Mengalihkan ke halaman Dashboard Admin...';
                 input.disabled = true;
                 setTimeout(() => {
-                    window.open('dashboard.html', '_blank');
+                    window.open('dashboard-admin.html', '_blank');
                 }, 1000);
             } else {
                 alertEl.className = 'verifikasi-alert error';
